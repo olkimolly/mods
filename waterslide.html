@@ -520,10 +520,9 @@ $("btn-salin").addEventListener("click", async () => {
   try { await navigator.clipboard.writeText(t); $("status").textContent = "XML disalin. Tempel ke file .xml di folder menyooStuff\\Spooner." }
   catch (e) { $("xml").focus(); $("xml").select(); $("status").textContent = "Tidak bisa menyalin otomatis; teks sudah dipilih, tekan Ctrl+C." }
 });
-// Unduh: di claude.ai lewat kemampuan "downloads" (.xml.txt); di situs biasa (mis. GitHub Pages) unduhan .xml langsung.
 let downloads = null;
 const diClaude = !!(window.claude && window.claude.use);
-if (!diClaude) { $("btn-unduh").hidden = false; $("btn-unduh").textContent = "Unduh (.xml)"; $("hint-txt").hidden = true }
+if (!diClaude) { $("btn-unduh").hidden = false; $("btn-unduh").textContent = "Unduh (.xml)"; const ht = $("hint-txt"); if (ht) ht.hidden = true }
 else (async () => {
   try { downloads = await window.claude.use("downloads") } catch (e) { downloads = null }
   if (downloads) $("btn-unduh").hidden = false;
